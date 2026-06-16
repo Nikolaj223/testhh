@@ -35,7 +35,23 @@ http://127.0.0.1:8080/
 
 ## Деплой
 
-В репозитории есть GitHub Pages workflow. После push в `main` страница должна быть доступна как:
+### Render
+
+Для Render подготовлены `render.yaml` и папка `public`.
+
+1. Откройте Render Dashboard.
+2. Выберите `New -> Blueprint`.
+3. Подключите репозиторий `Nikolaj223/testhh`.
+4. Render прочитает `render.yaml` и создаст static site `usmanovafit-test-task`.
+5. После деплоя ссылка будет примерно такой:
+
+```text
+https://usmanovafit-test-task.onrender.com
+```
+
+### GitHub Pages
+
+В репозитории также есть GitHub Pages workflow. После включения Pages страница должна быть доступна как:
 
 ```text
 https://nikolaj223.github.io/testhh/
