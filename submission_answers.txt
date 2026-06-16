@@ -19,7 +19,7 @@ https://github.com/Nikolaj223/catalog-registration-agent
 Задание 2
 
 Рабочая ссылка на результат:
-https://litter.catbox.moe/6rz76y.html
+https://litter.catbox.moe/6nhmdb.html
 
 Инструмент:
 Codex / вайбкодинг. Собрано как чистая статическая страница на HTML, CSS и vanilla JS, без тяжелого фреймворка и без внешних скриптов.
