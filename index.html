@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Тестовая сборка трех экранов лендинга UsmanovaFit: hero, экспертность и витрина домашних тренировок."
+    >
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://fs.getcourse.ru https://fs-thb01.getcourse.ru https://fs-thb02.getcourse.ru data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'"
+    >
+    <meta name="theme-color" content="#f66297">
+    <title>UsmanovaFit - тестовая сборка</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#programs">К программам</a>
+
+    <header class="site-header" data-elevate>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="UsmanovaFit">
+          <span class="brand-mark">UF</span>
+          <span class="brand-name">UsmanovaFit</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#expert">Экспертность</a>
+          <a href="#programs">Программы</a>
+          <a href="#lead">Подбор</a>
+        </nav>
+
+        <button class="btn btn-small" type="button" data-open-lead data-source="header">
+          Выбрать программу
+        </button>
+      </div>
+      <div class="scroll-meter" aria-hidden="true">
+        <span data-scroll-meter></span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-screen" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Онлайн-тренировки дома и в зале</p>
+            <h1 id="hero-title">Приведите тело в форму с чемпионкой Катей Усмановой</h1>
+            <p class="hero-subtitle">Без диет, голода и запретов. Тренировки и питание под вашу цель: похудеть, подтянуть ягодицы, убрать живот, восстановиться после родов или набрать форму.</p>
+
+            <div class="hero-actions">
+              <button class="btn" type="button" data-scroll-to="#programs">
+                Выбрать программу
+              </button>
+              <button class="btn btn-ghost" type="button" data-open-lead data-source="hero">
+                Получить подбор
+              </button>
+            </div>
+
+            <div class="hero-note">
+              <span class="status-dot" aria-hidden="true"></span>
+              Форма и кнопки работают. В демо сохраняется только маска контакта и fingerprint заявки.
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="Екатерина Усманова">
+            <div class="phone-frame">
+              <img
+                src="https://fs-thb02.getcourse.ru/fileservice/file/thumbnail/h/8d7e3aa384b597937b9504925ead6325.png/s/s1200x/a/934144/sc/68"
+                alt="Екатерина Усманова на главном экране лендинга"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              >
+              <div class="live-pill" aria-label="Доступно онлайн">
+                <span></span>
+                Онлайн
+              </div>
+            </div>
+
+            <div class="metric-card metric-a">
+              <strong>580 000+</strong>
+              <span>участниц</span>
+            </div>
+            <div class="metric-card metric-b">
+              <strong>15 лет</strong>
+              <span>тренерского опыта</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="expert section-screen" id="expert" aria-labelledby="expert-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Экран 2 - доверие</p>
+            <h2 id="expert-title">Доверьте свое тело чемпионке фитнес-бикини и тренеру <span>Кате Усмановой</span></h2>
+            <p>С 2015 года Катя создает тренировки для идеальных ягодиц, плоского живота и стройности без жестких диет.</p>
+          </div>
+
+          <div class="expert-layout">
+            <div class="proof-list reveal" aria-label="Факты об эксперте">
+              <article class="proof-item">
+                <span class="proof-icon">1</span>
+                <p>Вице-чемпионка мира и чемпионка России по фитнес-бикини.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">2</span>
+                <p>Профессиональный фитнес-тренер с опытом более 15 лет.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">3</span>
+                <p>Мама двоих детей. За 100 дней после первых родов похудела на 20 кг и вернулась в форму.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">4</span>
+                <p>Автор первых в России масштабных марафонов стройности.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">5</span>
+                <p>Чемпионка России и мира по жиму лежа.</p>
+              </article>
+            </div>
+
+            <div class="media-rail reveal" aria-label="Фотолента достижений">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/220/h/c79ef9787c5e268d93a54f1e02e46ec3.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/284/h/1383cc163d1d98ed9a0bc68d4a2ffc03.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/464/h/fc6a33bedad095fcceb9b228a0e26ba1.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/484/h/52d50659565480b991c629cf6453df15.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/361/h/4b1c3f214dc7c40c17af48103ddcbdeb.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/250/h/fde40eec42d735ce23b758f6b8282d08.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="programs section-screen" id="programs" aria-labelledby="programs-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Экран 3 - витрина</p>
+            <h2 id="programs-title">Тренировки дома</h2>
+            <p>Повторил карточную логику исходного лендинга и добавил фильтр, чтобы показать интерактивную воронку выбора.</p>
+          </div>
+
+          <div class="program-toolbar reveal" role="tablist" aria-label="Фильтр программ">
+            <button class="chip active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="start">Старт</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="glutes">Ягодицы</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="core">Живот</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="intense">Интенсив</button>
+          </div>
+
+          <div class="program-grid" data-program-grid>
+            <article class="program-card flagship reveal" data-tags="start" data-program="Метод Усмановой">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/129/h/9993958238de93cfb42027db3748b8fe.png" alt="Метод Усмановой" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="badge">Флагман</span>
+                <h3>Метод Усмановой</h3>
+                <p><strong>Освоите технику и втянетесь в регулярные тренировки</strong> без травм и занятий через силу.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Метод Усмановой">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="start" data-program="Стройности">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/243/h/b425fe3374dfff385aa5305db7156a5f.png" alt="Марафон Стройности" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Стройности</h3>
+                <p><strong>Первый видимый результат за 21 день</strong>: уходит первый жир, появляется тонус и легкость.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Стройности">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="glutes" data-program="Упругая попа 1.0">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/265/h/d8acf94578d7aa9c71f7b487c818a4b4.png" alt="Упругая попа 1.0" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Упругая попа 1.0</h3>
+                <p><strong>Первый объем и подтянутость ягодиц</strong> с собственным весом для спокойного старта.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Упругая попа 1.0">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="glutes intense" data-program="Упругая попа 2.0">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/115/h/24010713a536c083b2ec7afd7c1d1a14.png" alt="Упругая попа 2.0" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Упругая попа 2.0</h3>
+                <p><strong>Плотные, упругие ягодицы</strong> с резинкой и утяжелителями для подготовленных.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Упругая попа 2.0">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="core start" data-program="Плоский живот">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/284/h/9c599cbd2f0e39fa1bd12c09072e4db2.png" alt="Плоский живот" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Плоский живот</h3>
+                <p><strong>Работа с глубокими мышцами пресса</strong>, которые отвечают за плоский живот.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Плоский живот">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="intense" data-program="Жиросжигающий">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/351/h/4bbdff61ee6ece8379588a12d384bcf1.png" alt="Жиросжигающий курс" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Курс</span>
+                <h3>Жиросжигающий</h3>
+                <p><strong>Сжечь жир и проявить рельеф за 6 недель</strong> по схеме интервальных нагрузок.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Жиросжигающий">Подробнее</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lead-band" id="lead" aria-labelledby="lead-title">
+        <div class="container lead-inner reveal">
+          <div>
+            <p class="eyebrow">Мини-воронка</p>
+            <h2 id="lead-title">Не знаете, с чего начать?</h2>
+            <p>Ответьте в заявке, какая цель сейчас главная. В демо появится подтверждение, а дубль заявки будет распознан по fingerprint.</p>
+          </div>
+          <button class="btn" type="button" data-open-lead data-source="lead-band">Подобрать программу</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" data-modal hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+        <button class="modal-close" type="button" aria-label="Закрыть" data-close-modal></button>
+        <p class="eyebrow">Заявка на подбор</p>
+        <h2 id="modal-title">Подберем программу под цель</h2>
+        <p class="modal-copy">Форма работает локально: валидирует поля, защищена honeypot-полем, маскирует контакт и показывает success-состояние без внешней отправки данных.</p>
+
+        <form class="lead-form" data-lead-form novalidate>
+          <label>
+            Имя
+            <input name="name" type="text" autocomplete="name" maxlength="60" placeholder="Например, Анна" required>
+            <span class="field-error" data-error-for="name"></span>
+          </label>
+
+          <label>
+            Телефон или Telegram
+            <input name="contact" type="text" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+7 999 000-00-00" required>
+            <span class="field-error" data-error-for="contact"></span>
+          </label>
+
+          <label>
+            Цель
+            <select name="goal" required>
+              <option value="">Выберите цель</option>
+              <option>Похудеть</option>
+              <option>Подтянуть ягодицы</option>
+              <option>Убрать живот</option>
+              <option>Вернуться в форму после перерыва</option>
+              <option>Нужна консультация</option>
+            </select>
+            <span class="field-error" data-error-for="goal"></span>
+          </label>
+
+          <input class="honeypot" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="checkbox-line">
+            <input name="consent" type="checkbox" required>
+            <span>Согласна на обработку заявки в рамках демо-формы.</span>
+          </label>
+          <span class="field-error" data-error-for="consent"></span>
+
+          <input name="program" type="hidden" value="">
+
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

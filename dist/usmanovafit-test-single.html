@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Тестовая сборка трех экранов лендинга UsmanovaFit: hero, экспертность и витрина домашних тренировок."
+    >
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src https://fs.getcourse.ru https://fs-thb01.getcourse.ru https://fs-thb02.getcourse.ru data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'"
+    >
+    <meta name="theme-color" content="#f66297">
+    <title>UsmanovaFit - тестовая сборка</title>
+    <style>
+:root {
+  --bg: #f3f3f3;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #63636b;
+  --line: #e4e4e7;
+  --pink: #f66297;
+  --pink-strong: #ec327c;
+  --lavender: #7ea2f3;
+  --mint: #10b981;
+  --shadow: 0 24px 70px rgba(22, 18, 32, 0.14);
+  --radius: 8px;
+  --max: 1160px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 10px;
+  z-index: 100;
+  transform: translateY(-150%);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.container {
+  width: min(var(--max), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(243, 243, 243, 0.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+}
+
+.brand-name {
+  font-size: 18px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.desktop-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+  color: var(--ink);
+}
+
+.scroll-meter {
+  height: 3px;
+  background: transparent;
+}
+
+.scroll-meter span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+}
+
+.section-screen {
+  min-height: 100svh;
+  padding: 96px 0;
+  display: grid;
+  align-items: center;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, rgba(246, 98, 151, 0.16), rgba(126, 162, 243, 0.1) 44%, rgba(255, 255, 255, 0.72) 44%),
+    var(--bg);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.44;
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(360px, 0.88fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--pink-strong);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 780px;
+  margin-bottom: 18px;
+  color: var(--pink);
+  font-size: clamp(38px, 5.2vw, 74px);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.hero-subtitle {
+  max-width: 680px;
+  margin-bottom: 30px;
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 650;
+  color: #202027;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 16px 28px rgba(246, 98, 151, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--pink-strong);
+  box-shadow: 0 20px 34px rgba(236, 50, 124, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.btn:focus-visible,
+.program-link:focus-visible,
+.chip:focus-visible,
+.modal-close:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(126, 162, 243, 0.5);
+  outline-offset: 3px;
+}
+
+.btn-small {
+  min-height: 42px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  color: #fff;
+  border-color: transparent;
+}
+
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.12);
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 620px;
+}
+
+.phone-frame {
+  position: absolute;
+  inset: 0 36px 0 auto;
+  width: min(430px, 100%);
+  padding: 12px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  transform: rotate(1.5deg);
+}
+
+.phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+}
+
+.live-pill {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+}
+
+.live-pill span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.metric-card {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 148px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20px 42px rgba(17, 17, 17, 0.12);
+}
+
+.metric-card strong {
+  color: var(--pink-strong);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.metric-card span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.metric-a {
+  left: 0;
+  top: 80px;
+}
+
+.metric-b {
+  right: 0;
+  bottom: 88px;
+}
+
+.expert {
+  background: #fff;
+}
+
+.section-heading {
+  max-width: 820px;
+  margin-bottom: 34px;
+}
+
+.section-heading.center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h2 span {
+  color: var(--pink);
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.expert-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(420px, 1.16fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.proof-list {
+  display: grid;
+  gap: 12px;
+}
+
+.proof-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.proof-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(246, 98, 151, 0.13);
+  color: var(--pink-strong);
+  font-weight: 900;
+}
+
+.proof-item p {
+  margin: 0;
+  font-weight: 750;
+}
+
+.media-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--pink) #f0f0f0;
+}
+
+.media-rail img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  scroll-snap-align: start;
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.12);
+}
+
+.programs {
+  background: var(--bg);
+}
+
+.program-toolbar {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.chip.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.program-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  min-height: 250px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.06);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(17, 17, 17, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px rgba(17, 17, 17, 0.11);
+}
+
+.program-card.is-hidden {
+  display: none;
+}
+
+.program-card.flagship {
+  border-color: rgba(246, 98, 151, 0.6);
+}
+
+.program-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.program-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+}
+
+.badge,
+.tag {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--pink-strong);
+  background: rgba(246, 98, 151, 0.13);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tag {
+  color: var(--muted);
+  background: #f1f1f3;
+}
+
+.program-content h3 {
+  margin-bottom: 8px;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.program-content p {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.program-content strong {
+  color: var(--ink);
+}
+
+.program-link {
+  margin-top: auto;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 900;
+}
+
+.lead-band {
+  padding: 52px 0;
+  background: #111;
+  color: #fff;
+}
+
+.lead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lead-inner h2 {
+  margin-bottom: 8px;
+}
+
+.lead-inner p:not(.eyebrow) {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 650;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 16, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.modal-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100svh - 44px);
+  overflow: auto;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.modal-close::before,
+.modal-close::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 19px;
+  width: 16px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.modal-close::before {
+  transform: rotate(45deg);
+}
+
+.modal-close::after {
+  transform: rotate(-45deg);
+}
+
+.modal-copy {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.lead-form {
+  display: grid;
+  gap: 14px;
+}
+
+.lead-form label {
+  display: grid;
+  gap: 7px;
+  color: #25252c;
+  font-weight: 850;
+}
+
+.lead-form input,
+.lead-form select {
+  width: 100%;
+  height: 54px;
+  border: 1px solid #d9d9df;
+  border-radius: var(--radius);
+  padding: 0 15px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.lead-form input:focus,
+.lead-form select:focus {
+  border-color: var(--pink);
+}
+
+.checkbox-line {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.checkbox-line input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}
+
+.field-error {
+  min-height: 16px;
+  color: #c81e58;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.form-status {
+  margin: 0;
+  min-height: 22px;
+  color: var(--mint);
+  font-weight: 900;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .hero-grid,
+  .expert-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: auto;
+  }
+
+  .phone-frame {
+    position: relative;
+    inset: auto;
+    width: min(460px, 100%);
+    margin-inline: auto;
+    aspect-ratio: 0.72;
+  }
+
+  .metric-a {
+    left: 4px;
+    top: 30px;
+  }
+
+  .metric-b {
+    right: 4px;
+    bottom: 36px;
+  }
+
+  .program-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: min(100% - 24px, var(--max));
+  }
+
+  .site-header .btn-small {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .section-screen {
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero-grid {
+    gap: 34px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 12vw, 48px);
+  }
+
+  .hero-subtitle,
+  .section-heading p {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    display: grid;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .metric-card {
+    min-width: 132px;
+    padding: 12px;
+  }
+
+  .media-rail {
+    grid-auto-columns: minmax(210px, 82%);
+  }
+
+  .program-card {
+    grid-template-columns: 44% minmax(0, 1fr);
+    min-height: 214px;
+  }
+
+  .program-card img {
+    min-height: 214px;
+  }
+
+  .program-content {
+    padding: 16px;
+  }
+
+  .program-content h3 {
+    font-size: 18px;
+  }
+
+  .program-content p {
+    font-size: 14px;
+  }
+
+  .lead-inner {
+    display: grid;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-note {
+    align-items: flex-start;
+  }
+
+  .program-card {
+    grid-template-columns: 1fr;
+  }
+
+  .program-card img {
+    height: 250px;
+  }
+
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-panel {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#programs">К программам</a>
+
+    <header class="site-header" data-elevate>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="UsmanovaFit">
+          <span class="brand-mark">UF</span>
+          <span class="brand-name">UsmanovaFit</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#expert">Экспертность</a>
+          <a href="#programs">Программы</a>
+          <a href="#lead">Подбор</a>
+        </nav>
+
+        <button class="btn btn-small" type="button" data-open-lead data-source="header">
+          Выбрать программу
+        </button>
+      </div>
+      <div class="scroll-meter" aria-hidden="true">
+        <span data-scroll-meter></span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-screen" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Онлайн-тренировки дома и в зале</p>
+            <h1 id="hero-title">Приведите тело в форму с чемпионкой Катей Усмановой</h1>
+            <p class="hero-subtitle">Без диет, голода и запретов. Тренировки и питание под вашу цель: похудеть, подтянуть ягодицы, убрать живот, восстановиться после родов или набрать форму.</p>
+
+            <div class="hero-actions">
+              <button class="btn" type="button" data-scroll-to="#programs">
+                Выбрать программу
+              </button>
+              <button class="btn btn-ghost" type="button" data-open-lead data-source="hero">
+                Получить подбор
+              </button>
+            </div>
+
+            <div class="hero-note">
+              <span class="status-dot" aria-hidden="true"></span>
+              Форма и кнопки работают. В демо сохраняется только маска контакта и fingerprint заявки.
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="Екатерина Усманова">
+            <div class="phone-frame">
+              <img
+                src="https://fs-thb02.getcourse.ru/fileservice/file/thumbnail/h/8d7e3aa384b597937b9504925ead6325.png/s/s1200x/a/934144/sc/68"
+                alt="Екатерина Усманова на главном экране лендинга"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              >
+              <div class="live-pill" aria-label="Доступно онлайн">
+                <span></span>
+                Онлайн
+              </div>
+            </div>
+
+            <div class="metric-card metric-a">
+              <strong>580 000+</strong>
+              <span>участниц</span>
+            </div>
+            <div class="metric-card metric-b">
+              <strong>15 лет</strong>
+              <span>тренерского опыта</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="expert section-screen" id="expert" aria-labelledby="expert-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Экран 2 - доверие</p>
+            <h2 id="expert-title">Доверьте свое тело чемпионке фитнес-бикини и тренеру <span>Кате Усмановой</span></h2>
+            <p>С 2015 года Катя создает тренировки для идеальных ягодиц, плоского живота и стройности без жестких диет.</p>
+          </div>
+
+          <div class="expert-layout">
+            <div class="proof-list reveal" aria-label="Факты об эксперте">
+              <article class="proof-item">
+                <span class="proof-icon">1</span>
+                <p>Вице-чемпионка мира и чемпионка России по фитнес-бикини.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">2</span>
+                <p>Профессиональный фитнес-тренер с опытом более 15 лет.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">3</span>
+                <p>Мама двоих детей. За 100 дней после первых родов похудела на 20 кг и вернулась в форму.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">4</span>
+                <p>Автор первых в России масштабных марафонов стройности.</p>
+              </article>
+              <article class="proof-item">
+                <span class="proof-icon">5</span>
+                <p>Чемпионка России и мира по жиму лежа.</p>
+              </article>
+            </div>
+
+            <div class="media-rail reveal" aria-label="Фотолента достижений">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/220/h/c79ef9787c5e268d93a54f1e02e46ec3.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/284/h/1383cc163d1d98ed9a0bc68d4a2ffc03.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/464/h/fc6a33bedad095fcceb9b228a0e26ba1.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/484/h/52d50659565480b991c629cf6453df15.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/361/h/4b1c3f214dc7c40c17af48103ddcbdeb.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/250/h/fde40eec42d735ce23b758f6b8282d08.png" alt="Фотография из ленты достижений" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="programs section-screen" id="programs" aria-labelledby="programs-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Экран 3 - витрина</p>
+            <h2 id="programs-title">Тренировки дома</h2>
+            <p>Повторил карточную логику исходного лендинга и добавил фильтр, чтобы показать интерактивную воронку выбора.</p>
+          </div>
+
+          <div class="program-toolbar reveal" role="tablist" aria-label="Фильтр программ">
+            <button class="chip active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="start">Старт</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="glutes">Ягодицы</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="core">Живот</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="intense">Интенсив</button>
+          </div>
+
+          <div class="program-grid" data-program-grid>
+            <article class="program-card flagship reveal" data-tags="start" data-program="Метод Усмановой">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/129/h/9993958238de93cfb42027db3748b8fe.png" alt="Метод Усмановой" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="badge">Флагман</span>
+                <h3>Метод Усмановой</h3>
+                <p><strong>Освоите технику и втянетесь в регулярные тренировки</strong> без травм и занятий через силу.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Метод Усмановой">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="start" data-program="Стройности">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/243/h/b425fe3374dfff385aa5305db7156a5f.png" alt="Марафон Стройности" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Стройности</h3>
+                <p><strong>Первый видимый результат за 21 день</strong>: уходит первый жир, появляется тонус и легкость.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Стройности">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="glutes" data-program="Упругая попа 1.0">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/265/h/d8acf94578d7aa9c71f7b487c818a4b4.png" alt="Упругая попа 1.0" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Упругая попа 1.0</h3>
+                <p><strong>Первый объем и подтянутость ягодиц</strong> с собственным весом для спокойного старта.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Упругая попа 1.0">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="glutes intense" data-program="Упругая попа 2.0">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/115/h/24010713a536c083b2ec7afd7c1d1a14.png" alt="Упругая попа 2.0" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Упругая попа 2.0</h3>
+                <p><strong>Плотные, упругие ягодицы</strong> с резинкой и утяжелителями для подготовленных.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Упругая попа 2.0">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="core start" data-program="Плоский живот">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/284/h/9c599cbd2f0e39fa1bd12c09072e4db2.png" alt="Плоский живот" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Марафон</span>
+                <h3>Плоский живот</h3>
+                <p><strong>Работа с глубокими мышцами пресса</strong>, которые отвечают за плоский живот.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Плоский живот">Подробнее</button>
+              </div>
+            </article>
+
+            <article class="program-card reveal" data-tags="intense" data-program="Жиросжигающий">
+              <img src="https://fs.getcourse.ru/fileservice/file/download/a/934144/sc/351/h/4bbdff61ee6ece8379588a12d384bcf1.png" alt="Жиросжигающий курс" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="program-content">
+                <span class="tag">Курс</span>
+                <h3>Жиросжигающий</h3>
+                <p><strong>Сжечь жир и проявить рельеф за 6 недель</strong> по схеме интервальных нагрузок.</p>
+                <button class="program-link" type="button" data-open-lead data-program="Жиросжигающий">Подробнее</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lead-band" id="lead" aria-labelledby="lead-title">
+        <div class="container lead-inner reveal">
+          <div>
+            <p class="eyebrow">Мини-воронка</p>
+            <h2 id="lead-title">Не знаете, с чего начать?</h2>
+            <p>Ответьте в заявке, какая цель сейчас главная. В демо появится подтверждение, а дубль заявки будет распознан по fingerprint.</p>
+          </div>
+          <button class="btn" type="button" data-open-lead data-source="lead-band">Подобрать программу</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" data-modal hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+        <button class="modal-close" type="button" aria-label="Закрыть" data-close-modal></button>
+        <p class="eyebrow">Заявка на подбор</p>
+        <h2 id="modal-title">Подберем программу под цель</h2>
+        <p class="modal-copy">Форма работает локально: валидирует поля, защищена honeypot-полем, маскирует контакт и показывает success-состояние без внешней отправки данных.</p>
+
+        <form class="lead-form" data-lead-form novalidate>
+          <label>
+            Имя
+            <input name="name" type="text" autocomplete="name" maxlength="60" placeholder="Например, Анна" required>
+            <span class="field-error" data-error-for="name"></span>
+          </label>
+
+          <label>
+            Телефон или Telegram
+            <input name="contact" type="text" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+7 999 000-00-00" required>
+            <span class="field-error" data-error-for="contact"></span>
+          </label>
+
+          <label>
+            Цель
+            <select name="goal" required>
+              <option value="">Выберите цель</option>
+              <option>Похудеть</option>
+              <option>Подтянуть ягодицы</option>
+              <option>Убрать живот</option>
+              <option>Вернуться в форму после перерыва</option>
+              <option>Нужна консультация</option>
+            </select>
+            <span class="field-error" data-error-for="goal"></span>
+          </label>
+
+          <input class="honeypot" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="checkbox-line">
+            <input name="consent" type="checkbox" required>
+            <span>Согласна на обработку заявки в рамках демо-формы.</span>
+          </label>
+          <span class="field-error" data-error-for="consent"></span>
+
+          <input name="program" type="hidden" value="">
+
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <script>
+const qs = (selector, root = document) => root.querySelector(selector);
+const qsa = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+const modal = qs("[data-modal]");
+const modalPanel = qs(".modal-panel", modal);
+const leadForm = qs("[data-lead-form]");
+const statusLine = qs("[data-form-status]");
+const programInput = leadForm.elements.program;
+let lastFocus = null;
+let isSubmitting = false;
+
+const revealObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 })
+  : null;
+
+qsa(".reveal").forEach((node) => {
+  if (revealObserver) {
+    revealObserver.observe(node);
+  } else {
+    node.classList.add("is-visible");
+  }
+});
+
+function setScrollMeter() {
+  const meter = qs("[data-scroll-meter]");
+  if (!meter) return;
+
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const value = maxScroll <= 0 ? 0 : Math.round((window.scrollY / maxScroll) * 100);
+  meter.style.width = `${Math.min(100, Math.max(0, value))}%`;
+}
+
+window.addEventListener("scroll", setScrollMeter, { passive: true });
+window.addEventListener("resize", setScrollMeter);
+setScrollMeter();
+
+qsa("[data-scroll-to]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = qs(button.dataset.scrollTo);
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+function openModal(program = "") {
+  lastFocus = document.activeElement;
+  programInput.value = program;
+  statusLine.textContent = "";
+  clearErrors();
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  requestAnimationFrame(() => {
+    modalPanel.focus();
+    if (program) {
+      qs("#modal-title").textContent = `Подберем программу: ${program}`;
+    } else {
+      qs("#modal-title").textContent = "Подберем программу под цель";
+    }
+  });
+}
+
+function closeModal() {
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  lastFocus?.focus?.();
+}
+
+qsa("[data-open-lead]").forEach((button) => {
+  button.addEventListener("click", () => openModal(button.dataset.program || ""));
+});
+
+qsa("[data-close-modal]").forEach((node) => {
+  node.addEventListener("click", closeModal);
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !modal.hidden) {
+    closeModal();
+  }
+});
+
+modal.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+
+  const focusables = qsa("button, input, select, [tabindex]:not([tabindex='-1'])", modal)
+    .filter((item) => !item.disabled && item.offsetParent !== null);
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+function clearErrors() {
+  qsa("[data-error-for]").forEach((node) => {
+    node.textContent = "";
+  });
+}
+
+function setError(name, message) {
+  const node = qs(`[data-error-for="${name}"]`);
+  if (node) node.textContent = message;
+}
+
+function normalizeText(value) {
+  return value.trim().replace(/\s+/g, " ");
+}
+
+function hashLead(value) {
+  let hash = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function maskContact(contact) {
+  const compact = contact.replace(/\s+/g, "");
+  if (compact.includes("@")) {
+    const [name, domain = ""] = compact.split("@");
+    return `${name.slice(0, 2)}***@${domain}`;
+  }
+
+  const digits = compact.replace(/\D/g, "");
+  if (digits.length >= 7) {
+    return `${digits.slice(0, 2)}***${digits.slice(-4)}`;
+  }
+
+  return `${compact.slice(0, 2)}***`;
+}
+
+function getStoredLead() {
+  try {
+    return JSON.parse(localStorage.getItem("usmanovafit:lastLead") || "null");
+  } catch {
+    localStorage.removeItem("usmanovafit:lastLead");
+    return null;
+  }
+}
+
+function validate(form) {
+  clearErrors();
+  const data = Object.fromEntries(new FormData(form).entries());
+  const clean = {
+    name: normalizeText(data.name || ""),
+    contact: normalizeText(data.contact || ""),
+    goal: data.goal || "",
+    consent: form.elements.consent.checked,
+    program: data.program || "",
+    company: data.company || ""
+  };
+
+  let valid = true;
+
+  if (clean.company) {
+    valid = false;
+  }
+
+  if (clean.name.length < 2) {
+    setError("name", "Напишите имя, минимум 2 символа.");
+    valid = false;
+  }
+
+  if (clean.contact.length < 5 || !/[0-9@+]/.test(clean.contact)) {
+    setError("contact", "Укажите телефон или Telegram для связи.");
+    valid = false;
+  }
+
+  if (!clean.goal) {
+    setError("goal", "Выберите цель.");
+    valid = false;
+  }
+
+  if (!clean.consent) {
+    setError("consent", "Нужно согласие, чтобы отправить заявку.");
+    valid = false;
+  }
+
+  return { valid, clean };
+}
+
+leadForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (isSubmitting) return;
+
+  const { valid, clean } = validate(leadForm);
+
+  if (!valid) {
+    statusLine.textContent = "";
+    return;
+  }
+
+  isSubmitting = true;
+  const submitButton = qs("button[type='submit']", leadForm);
+  submitButton.disabled = true;
+  submitButton.textContent = "Отправляем...";
+
+  const fingerprint = hashLead([
+    clean.name.toLowerCase(),
+    clean.contact.toLowerCase(),
+    clean.goal,
+    clean.program
+  ].join("|"));
+  const storedLead = getStoredLead();
+
+  if (storedLead?.fingerprint === fingerprint) {
+    statusLine.textContent = "Такая заявка уже принята. Повторная отправка не создана.";
+    submitButton.disabled = false;
+    submitButton.textContent = "Отправить заявку";
+    isSubmitting = false;
+    return;
+  }
+
+  const lead = {
+    name: clean.name,
+    contactMasked: maskContact(clean.contact),
+    goal: clean.goal,
+    program: clean.program,
+    fingerprint,
+    createdAt: new Date().toISOString(),
+    page: "usmanovafit-test-task"
+  };
+
+  localStorage.setItem("usmanovafit:lastLead", JSON.stringify(lead));
+  statusLine.textContent = "Заявка принята. В реальном запуске этот fingerprint ушел бы как Idempotency-Key в CRM.";
+  leadForm.reset();
+  programInput.value = "";
+  submitButton.disabled = false;
+  submitButton.textContent = "Отправить заявку";
+  isSubmitting = false;
+});
+
+qsa("[data-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    qsa("[data-filter]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-selected", item === button ? "true" : "false");
+    });
+
+    qsa(".program-card").forEach((card) => {
+      const tags = card.dataset.tags.split(" ");
+      card.classList.toggle("is-hidden", filter !== "all" && !tags.includes(filter));
+    });
+  });
+});
+
+    </script>
+  </body>
+</html>
